@@ -182,12 +182,13 @@ pause
 
 # But wait... I want to show only published posts of the user, how can I do?
 # Answer: Filter the posts !
-User.query.with_posts { |q| q.where { published == true } }.limit(5).each do |user|
+# Remember the scope `published`? Here we are going to use it !
+# But you can still add all kind of filter you want, order, group_by, where, limits...
+User.query.with_posts(&.published).limit(5).each do |user|
   puts "Post of user: #{user.full_name}"
   user.posts.each do |p|
     puts p.title
   end
 end
-pause
 
 ```
