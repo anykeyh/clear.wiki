@@ -11,8 +11,8 @@ they are covered in other articles of this wiki !
 ```crystal
 
 # To create the database (comment/uncomment if you want)
-# `echo "DROP DATABASE IF EXISTS sample_for_wiki;" | psql -U postgres`
-# `echo "CREATE DATABASE sample_for_wiki;" | psql -U postgres`
+`echo "DROP DATABASE IF EXISTS sample_for_wiki;" | psql -U postgres`
+`echo "CREATE DATABASE sample_for_wiki;" | psql -U postgres`
 
 # Unleash the kraken !!!
 require "clear"
@@ -102,7 +102,7 @@ class Post
 
   # Scope are helpers on class level, which helps to filter the query and can
   # be chained !
-  scope(published) { |qry| qry.where(published: true) }
+  scope(published) { where({published: true}) }
 end
 
 # Now we have a migration, it's time to migrate it !
@@ -182,13 +182,13 @@ pause
 
 # But wait... I want to show only published posts of the user, how can I do?
 # Answer: Filter the posts !
-# Remember the scope `published`? Here we are going to use it !
-# But you can still add all kind of filter you want, order, group_by, where, limits...
 User.query.with_posts(&.published).limit(5).each do |user|
   puts "Post of user: #{user.full_name}"
   user.posts.each do |p|
     puts p.title
   end
 end
+pause
+
 
 ```
