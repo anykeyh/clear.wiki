@@ -9,13 +9,12 @@ Many things are not covered here (model mutation, validation...),
 they are covered in other articles of this wiki !
 
 ```crystal
-
 # To create the database (comment/uncomment if you want)
 `echo "DROP DATABASE IF EXISTS sample_for_wiki;" | psql -U postgres`
 `echo "CREATE DATABASE sample_for_wiki;" | psql -U postgres`
 
 # Unleash the kraken !!!
-require "clear"
+require "../../src/clear"
 
 # Initialize the connection
 Clear::SQL.init("postgres://postgres@localhost/sample_for_wiki")
@@ -67,7 +66,7 @@ class User
 
   # Adding a primary key is mandatory in models
   # if you want to use relations !
-  column id : UInt64, primary: true
+  with_serial_pkey # By default, the primary key is `id`
 
   column first_name : String
   column last_name : String
@@ -91,7 +90,7 @@ class Post
   include Clear::Model
   self.table = "posts"
 
-  column id : UInt64, primary: true
+  with_serial_pkey
 
   belongs_to user : User
 
@@ -189,6 +188,5 @@ User.query.with_posts(&.published).limit(5).each do |user|
   end
 end
 pause
-
 
 ```
