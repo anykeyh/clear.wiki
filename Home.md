@@ -5,7 +5,7 @@ A lot of features have yet to be discovered, don't hesitate to make a pull reque
  
 # Getting started
 
-- [Getting started](getting_started)
+- [Basic example](basic_example)
 - [Migrations](migrations)
 - [Model definition](model_definition)
 - [Model validation](model_validation)
