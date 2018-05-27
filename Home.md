@@ -5,11 +5,11 @@ A lot of features have yet to be discovered, don't hesitate to make a pull reque
  
 # Getting started
 
-- [Basic example](Basic Example)
+- [Basic example](Basic_Example)
 
 Cover basic usage from setup to use of the ORM.
 
-- [Expression engine](Expression Engine)
+- [Expression engine](Expression_Engine)
 
 Cover usage of the expression engine.
 
@@ -17,11 +17,11 @@ Cover usage of the expression engine.
 
 Cover usage of migrations
 
-- [Model definition](Model Definition)
+- [Model definition](Model_Definition)
 
 Cover extensive usage of model and relations definition.
 
-- [Model validation](Model Validation)
+- [Model validation](Model_Validation)
 
 Cover usage of validation
 
@@ -29,11 +29,11 @@ Cover usage of validation
 
 Cover usage of polymorphic models
 
-- [Transactions & savepoints](Transactions, Savepoints)
+- [Transactions & savepoints](Transactions_Savepoints)
 
 Cover usage of transactions & savepoints
 
-- [Usage of SQL builder](Request building)
+- [Usage of SQL builder](Request_building)
 
 Cover usage of the low-level SQL API bundled in the ORM.
 
