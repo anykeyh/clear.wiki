@@ -68,7 +68,14 @@ Thankfully, Clear will report an error "The expression engine discovered a runti
 
 ```crystal
 id = 1
-MyModel.query.where{ raw("id") == 5 } #Will fail !
+MyModel.query.where{ raw("id") == 5 } #No more problem !
+```
+
+So, any value evaluable at runtime will be evaluated as static value:
+
+```crystal
+boolean = false
+MyModel.query.where{ published == boolean } #WHERE published = 'f'
 ```
 
 `raw` offers you a way to bypass anything just putting a raw text as part of an expression.
