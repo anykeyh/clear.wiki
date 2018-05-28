@@ -2,13 +2,59 @@
 
 Clear offers a migration system. Migration allow you to handle state update of your database.
 
-# Creating a table
+Migration is a list of change going through a direction, up (commit changes) or down (rollback changes).
 
-# Adding & Removing columns
+In clear, a migration is defined like this:
 
-# Adding indexes
+```crystal
+class MyMigration1
+  include Clear::Migration
+  
+  def change(direction)
+    direction.up do 
+      #do something on commit
+    end
 
+    direction.down do 
+      #do something on rollback
+    end
+  end
+end
+```
 # Executing custom SQL
+
+The basic usage is to execute your own SQL (e.g. CREATE TABLE, ALTER, GRANT etc...).
+
+To do it, just call `execute` into your direction block.
+
+## Example
+
+```
+class MyMigration1
+  include Clear::Migration
+  
+  def change(direction)
+    direction.up do
+      execute("CREATE TABLE my_models...")
+    end
+
+    direction.down do 
+      execute("DROP TABLE my_models")
+    end
+  end
+end
+```
+
+# Built-in helpers
+
+Clear offers helpers for simplify declaring your migration
+
+## Creating a table
+
+## Adding & Removing columns
+
+## Adding indexes
+
 
 # Migration ordering
 
