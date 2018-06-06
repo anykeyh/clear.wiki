@@ -54,7 +54,7 @@ Clear offers helpers for simplify declaring your migration
 Clear provides DSL looking like ActiveRecord for creating a table.
 
 ```crystal
-create_table(:user) do |t|
+create_table(:users) do |t|
     t.string :first_name, index: true
     t.string :last_name, unique: true
     
