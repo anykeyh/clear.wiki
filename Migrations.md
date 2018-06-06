@@ -29,7 +29,7 @@ To do it, just call `execute` into your direction block.
 
 ## Example
 
-```
+```crystal
 class MyMigration1
   include Clear::Migration
   
@@ -51,10 +51,23 @@ Clear offers helpers for simplify declaring your migration
 
 ## Creating a table
 
-## Adding & Removing columns
+Clear provides DSL looking like ActiveRecord for creating a table.
 
-## Adding indexes
+```crystal
+create_table(:user) do |t|
+    t.string :first_name, index: true
+    t.string :last_name, unique: true
+    
+    # Will create a "user_info_id" field of type longint with a foreign key constraint
+    # This reference can be null, and if the user_info is deleted then the user is deleted too.
+    t.references to: "user_infos", name: "user_info_id", on_delete: "cascade", null: true
 
+    # Example of creating index on full name
+    t.index "lower(first_name || ' ' || last_name)", using: :btree
+
+    t.timestamps
+end
+```
 
 # Migration ordering
 
