@@ -39,7 +39,7 @@ Authorized operators are:
 | `!~`     | Same as regexp operator, but translate to `!~*` and `!~` |
 | `<`, `>`, `<=`, `>=` | Will translate to themselves in the query. |
 | `x.in?(array_or_tuple)` | Will translate to `x IN (?)` in the query. Handle empty array, returning `FALSE` in this case ! |
-| `between` | Will translate to `BETWEEN x AND y` in the query. Usable with two value or (TODO) a range |
+| `between(x, y)` | Will translate to `BETWEEN x AND y` in the query. Usable with two value or (TODO) a range |
 
 ### Complex access
 
