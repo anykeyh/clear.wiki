@@ -62,3 +62,10 @@ m.changed? #false
 | `dirty!` | Flag the column as dirty (has been changed) |
 | `clear_change_flag` | Inverse of dirty, tell Clear the column didn't changed |
 | `failed_to_be_present?` | Return true if the column must be present and is not. |
+
+## to_h and to_update_h
+
+Crystal offers two methods to access to the current fields of the model:
+
+- `to_h` return a hash version of the columns of the model
+- `to_update_h` return a curated hash version of only the changed columns of the model
