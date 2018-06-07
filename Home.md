@@ -3,42 +3,22 @@ Welcome to the Clear!
 Clear is currently in alpha stage, but already used by the author in some applications.
 A lot of features have yet to be discovered, don't hesitate to make a pull request if something is impossible now, so I'll fix it.
 
-- [Setup of the ORM](Setup)
- 
-# Getting started
+## If you're in hurry:
 
 - [Basic example](Basic_Example)
 
-Cover basic usage from setup to use of the ORM.
+## Basic functionnalities
 
-- [Expression engine](Expression_Engine)
-
-Cover usage of the expression engine.
-
+- [Setup of the ORM](Setup)
+- [Model definition](ModelDefinition)
+- [Model relation](ModelRelation)
+- [Model validation](ModelValidation)
 - [Migrations](Migrations)
+- [Expression engine](ExpressionEngine)
+- [Usage of SQL builder](RequestBuilding)
 
-Cover usage of migrations
-
-- [Model definition](Model_Definition)
-
-Cover extensive usage of model and relations definition.
-
-- [Model validation](Model_Validation)
-
-Cover usage of validation
+## Advanced functionnalities
 
 - [Polymorphism](Polymorphism)
-
-Cover usage of polymorphic models
-
 - [Transactions & savepoints](Transactions_Savepoints)
-
-Cover usage of transactions & savepoints
-
-- [Usage of SQL builder](Request_building)
-
-Cover usage of the low-level SQL API bundled in the ORM.
-
 - [Locks](Locks)
-
-Cover usage of locks.
