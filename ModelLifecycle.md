@@ -56,9 +56,9 @@ m.changed? #false
 | `old_value` | Return the old value of the column, or `UNDEFINED` if not changed |
 | `revert` | Revert the column to old value. If no old value, return the column into `UNDEFINED` state |
 | `nilable?` | Check whether the column can be nil |
-| value | Try to get the value of the column. If the column is UNDEFINED, throw an exception. |
-| value(default) | Try to get the value of the column. If the column is UNDEFINED, return default |
-| clear | Set the column as UNDEFINED |
-| dirty! | Flag the column as dirty (has been changed) |
-| clear_change_flag | Inverse of dirty, tell Clear the column didn't changed |
-| failed_to_be_present? | Return true if the column must be present and is not. |
+| `value` | Try to get the value of the column. If the column is UNDEFINED, throw an exception. |
+| `value(default)` | Try to get the value of the column. If the column is UNDEFINED, return default |
+| `clear` | Set the column as UNDEFINED |
+| `dirty!` | Flag the column as dirty (has been changed) |
+| `clear_change_flag` | Inverse of dirty, tell Clear the column didn't changed |
+| `failed_to_be_present?` | Return true if the column must be present and is not. |
