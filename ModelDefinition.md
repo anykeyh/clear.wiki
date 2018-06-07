@@ -1,0 +1,57 @@
+Model definition is made by adding the `Clear::Model` mixin in your class.
+
+## Simple Model
+
+```crystal
+class MyModel
+  include Clear::Model
+
+  column my_column : String
+end
+```
+
+We just created a new model, linked to your database, mapping the column `my_column` of type String (`text` in postgres).
+
+Now, you can play with your model:
+
+```crystal
+  row = MyModel.new # create an empty row
+  row.my_column = "This is a content"
+  row.save! # insert the new row in the database !
+```
+
+## Presence validation
+
+Unlike many ORM around, Clear carry about non-nullable pattern in crystal. Meaning `column my_column : String` assume than a call to `row.my_column` will return a String.
+
+But it exists case where the column is not yet initialized:
+- When the object is built with constructor without providing the value (See above).
+- When an object is semi-fetched through the database query. This is useful to ignore some large fields non-interesting in the body of the current operation.
+
+For example, this code will compile:
+
+```crystal
+  row = MyModel.new # create an empty row
+  puts row.my_column
+```
+
+However, it will throw a runtime exception `You cannot access to the field 'my_column' because it never has been initialized`
+
+Same way, trying to save the object will raise an error:
+
+```crystal
+  row.save # Will return false
+  pp row.errors # Will tell you than `my_column` presence is mandatory.
+```
+
+Thanks to expressiveness of the Crystal language, we can handle presence validation by simply using the `Nilable` type in crystal:
+
+```crystal
+class MyModel
+  include Clear::Model
+
+  column my_column : String? # Now, the column can be NULL or text in postgres.
+end
+```
+
+This time, the code above will works; in case of no value, my_column will be `nil` by default.
