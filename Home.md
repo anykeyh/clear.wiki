@@ -13,6 +13,7 @@ A lot of features have yet to be discovered, don't hesitate to make a pull reque
 - [Model definition](ModelDefinition)
 - [Model relation](ModelRelation)
 - [Model validation](ModelValidation)
+- [Event Hooks](Events Hooks)
 - [Migrations](Migrations)
 - [Expression engine](ExpressionEngine)
 - [Usage of SQL builder](RequestBuilding)
