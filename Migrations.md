@@ -106,3 +106,18 @@ class Migration1
   end
 end
 ```
+
+# Calling your migration
+
+Clear will offers soon a CLI; meanwhile, you can call migration update using methods in the Migration Manager:
+
+```crystal
+# Activate all the migrations. Will call change with up direction for each down migrations
+Clear::Migration::Manager.instance.apply_all
+```
+
+```crystal
+# Go to a specific migration. All migration with a number above than the version number will be downed if not yet down.
+# All migrations with a version number below will be activated if not yet up.
+Clear::Migration::Manager.instance.apply_to(version_number)
+```
