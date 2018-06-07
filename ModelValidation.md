@@ -82,6 +82,18 @@ def validate
 end
 ```
 
+Another way to do it would be to use the `age_column` helper method:
+
+```crystal
+def validate
+  on_presence(age) do
+    if age_column.defined? && rating_column.defined?
+      add_error("age", "must be greater than 18") if age < 18 && rating == "mature"
+    end
+  end
+end
+```
+
 ### Ensure than
 
 the `ensure_than` helpers provide fast way to validate a field:
