@@ -103,3 +103,11 @@ def validate
    ensure_than age, "must be greater than 18", &.>(18)
 end
 ```
+
+With the rating column, you can write:
+
+```crystal
+def validate
+  on_presence(rating){ ensure_than(age, "must be greater than 18"){ |x| x > 18 && rating == "mature"  } }
+end
+```
