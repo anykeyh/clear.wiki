@@ -1,1 +1,1 @@
-- [Installation & Setup](Setup)
+[Installation & Setup](Setup)
