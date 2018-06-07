@@ -1,0 +1,35 @@
+# Setup
+
+# Installation
+
+In `shards.yml`, please add theses lines:
+
+```yaml
+dependencies:
+  clear:
+    github: anykeyh/clear
+```
+
+Then in your code, add the requirement:
+
+```
+require "clear"
+```
+
+# Initialization
+
+Connection can be initialized by `Clear::SQL.init(uri)` method:
+
+```crystal
+Clear::SQL.init("postgres://[USER]:[PASSWORD]@[HOST]/[DATABASE]")
+```
+
+You can fine tune your connection, accessible by the `Clear::SQL.connection` object. Check the `pg` shards documentations for more informations.
+
+# Logging
+
+By default, logging of SQL output is disabled. To enable it, you need to change the logger verbosity level:
+
+```crystal
+Clear.logger.level = ::Logger::DEBUG
+```
