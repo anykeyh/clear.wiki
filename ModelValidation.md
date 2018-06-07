@@ -47,7 +47,7 @@ def validate
 end
 ```
 
-There's however a catch: In the case where `age` is not defined (e.g. the field has not been selected). Let's imagine this code:
+There's however a catch: You will be in trouble when `age` is not defined (e.g. the field has not been selected). Let's imagine this code:
 
 ```crystal
   class User
