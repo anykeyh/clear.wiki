@@ -5,7 +5,7 @@ A lot of features have yet to be discovered, don't hesitate to make a pull reque
 
 ## If you're in hurry:
 
-- [Basic example](Basic_Example)
+- [Simple Example](BasicExample)
 
 ## Basic functionnalities
 
