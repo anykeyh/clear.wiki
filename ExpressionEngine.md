@@ -28,26 +28,24 @@ The expression engine allow you to write down your conditions without usage of a
 
 Authorized operators are:
 
-- `&` the AND operator. Note than crystal prevent redefinition of `&&` operator, so Clear use the bitwise `&` operator. Also, due to this limitation, each conditions must be enclosed by parenthesis, `&` having low priority.
-- `|` the OR operator. Same than AND operator.
-- `==` the equality check. Note than testing equality with `nil` will rewrite the SQL using `IS NULL`. `x == nil` => `x IS NULL`
-- `!=` the unequality check. 
-- `!` the NOT. `!( x == 1) # => NOT x = 1`
-- `=~` the regexp operator. Allow you to use Crystal regular expression directly into Postgres 👍 
-
-### Functions
-
-- `between` helps you check if a value is between a min and a max.
-
-```crystal
-MyModel.query.where{ created_at.between(2.day.ago, 1.day.ago) }
-```
-
-*Note:* Range and equality (e.g. `created_at == (2.day.ago .. 1.day.ago)` ) should be implemented. PR are welcome 😄 
+| Operator | Description |
+|:--------:|-------------|
+| `&`      |  This is the `AND` operator. Because of low priority of `&` compare to `&&`, tests must be enclosed by parenthesis. | 
+| `|`      | This is the `OR` operator. Behave like `AND` |
+| `==`     | This is the equality operator. Translate as `=` in SQL. If compared with nil value, will translate to `IS NULL` |
+| `!=`     | This is the not equal operator. Translate as `<>` in SQL. If compared with nil value however, will translate to `IS NOT NULL`  |
+| `!`      | This is the not operator. Will translate to `NOT(expr...)` in SQL |
+| `=~`     | This is the regexp operator. Will translate to `~*` if your expression is using ignore case flag, and `~` otherwise. Example: `firstname =~ /^yacine/i` will translate to `firstname ~* '^yacine'`
+| `!~`     | Same as regexp operator, but translate to `!~*` and `!~` |
+| `<`, `>`, `<=`, `>=` | Will translate to themselves in the query. |
+| `x.in?(array_or_tuple)` | Will translate to `x IN (?)` in the query. Handle empty array, returning `FALSE` in this case ! |
+| `between` | Will translate to `BETWEEN x AND y` in the query. Usable with two value or (TODO) a range |
 
 ### Complex access
 
-Expression engine allow you complex access, for example in case of joins:
+Exception from the operator above, any other methods will be written down as it in the database.
+
+So expression engine allows you for complex access, for example in case of joins:
 
 ```crystal
 MyModel.joins(...).query.where{ the_joined_models.my_model_id == my_model.id }
