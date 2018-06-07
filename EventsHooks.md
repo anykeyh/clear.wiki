@@ -50,15 +50,11 @@ end
 
 The hooks are called in this order:
 
-- `before save`
-- `before validate`
-- `... call validate method`
-- `after validate`
-- `... call save method`
-- `after save`
-
-For delete:
-
-- `before delete`
-- `delete`
-- `after delete`
+| order |
+| --- |
+| before save |
+| before validate |
+|  ... call validation ... |
+| after validate |
+| ... call save method ... |
+| after save |
