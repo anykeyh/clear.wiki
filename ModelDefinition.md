@@ -20,6 +20,17 @@ Now, you can play with your model:
   row.save! # insert the new row in the database !
 ```
 
+By convention, the table name will follow an underscore, plural version of your model: `my_models`.
+A model into a module will prepend the module name before, so `Logistic::MyModel` will check for `logistic_my_models` in your database.
+You can force a specific table name using:
+
+```crystal
+class MyModel
+  include Clear::Model
+  self.table = "another_table_name"
+end
+```
+
 ## Presence validation
 
 Unlike many ORM around, Clear carry about non-nullable pattern in crystal. Meaning `column my_column : String` assume than a call to `row.my_column` will return a String.
@@ -56,6 +67,24 @@ end
 
 This time, the code above will works; in case of no value, my_column will be `nil` by default.
 
+## Querying your code
+
+Whenever you want to fetch data from your database, you must create a new collection query:
+
+`MyModel.query #Will setup a vanilla 'SELECT * FROM my_models'`
+
+Queries are fetchable using `each`:
+
+```crystal
+MyModel.query.each do |model|
+  # Do something with your model here.
+end
+```
+
+## Refining your query
+
+A collection query offers a lot of functionalities. You can read the (API)[https://anykeyh.github.io/clear/Clear/Model/CollectionBase.html] for more informations.
+
 ## Column type
 
 By default, Clear map theses columns types:
@@ -70,3 +99,30 @@ By default, Clear map theses columns types:
 _NOTE_: The `crystal-pg` gems map also some structures like GIS coordinates, but their implementation is not tested in Clear. Use them at your own risk. Tell me if it's working 😉
 
 If you need to map special structure, see [Mapping Your Data](Mapping) guides for more informations.
+
+## Primary key
+
+Primary key is essential for (relational mapping)[RelationMapping]. Currently Clear support only one column primary key, even if it's planned to change this is the future.
+
+A model without primary key can work in sort of degraded mode, throwing error in case of using some methods on them:
+- `collection#first` will be throwing error if no `order_by` has been setup
+
+To setup a primary key, you can add the modifier `primary: true` to the column:
+
+```crystal
+class MyModel
+  include Clear::Model
+  
+  column id : Int32, primary: true, presence: false
+  column my_column : String?
+end
+```
+
+Note the flag `presence: false` added to the column. This tells Clear than presence checking on save is not mandatory. Usually this happens if you setup a default value in postgres. In the case of our primary key `id`, we use a serial auto-increment default value.
+Therefore, saving the model without primary key will works. The id will be fetched after insertion:
+
+```crystal
+m = MyModel
+m.save!
+m.id # Now the id value is setup.
+```
