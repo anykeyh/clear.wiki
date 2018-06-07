@@ -22,6 +22,22 @@ p = Post.query.first
 p.user #Will fetch the user
 ```
 
+By convention, the default value for `foreign_key` is `[model_name.underscore]_id`, for example `user_info_id` for the class UserInfo.
+
+Optionally, you can force to use other names:
+
+| param | |
+|---|---|
+| foreign_key | Name of the foreign key |
+| primary | If the foreign_key is also the primary key of this table |
+| key_type | The type used for the key. Default is Int64? |
+
+By choice, `belongs_to` relation are always nilable. To use the object not nil, use `name!` instead of `name`:
+
+```crystal
+post.user! #< not nil !
+```
+
 ## Avoiding N+1 queries
 The problem with the calling of a relation is it will trigger a query for each call. For example:
 
