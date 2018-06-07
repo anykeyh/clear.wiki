@@ -31,7 +31,7 @@ Authorized operators are:
 | Operator | Description |
 |:--------:|-------------|
 | `&`      |  This is the `AND` operator. Because of low priority of `&` compare to `&&`, tests must be enclosed by parenthesis. | 
-| `|`      | This is the `OR` operator. Behave like `AND` |
+| `\|`      | This is the `OR` operator. Behave like `AND` |
 | `==`     | This is the equality operator. Translate as `=` in SQL. If compared with nil value, will translate to `IS NULL` |
 | `!=`     | This is the not equal operator. Translate as `<>` in SQL. If compared with nil value however, will translate to `IS NOT NULL`  |
 | `!`      | This is the not operator. Will translate to `NOT(expr...)` in SQL |
