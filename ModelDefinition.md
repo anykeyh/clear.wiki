@@ -55,3 +55,17 @@ end
 ```
 
 This time, the code above will works; in case of no value, my_column will be `nil` by default.
+
+## Column type
+
+By default, Clear map theses columns types:
+
+- `String` => `text`
+- `Numbers` (any from 8 to 64 bits, float, double, big number, big float) => `int, large int etc... (depends of your choice)`
+- Bool => `text or bool`
+- Time => `timestamp without timezone or text`
+- JSON::Any => `json and jsonb`
+
+_NOTE_: The `crystal-pg` gems map also some structures like GIS coordinates, but their implementation is not tested in Clear. Use them at your own risk. Tell me if it's working 😉
+
+If you need to map special structure, see [Mapping Your Data](Mapping) guides for more informations.
