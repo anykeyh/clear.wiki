@@ -10,7 +10,7 @@ dependencies:
 
 Then in your code, add the requirement:
 
-```
+```crystal
 require "clear"
 ```
 
