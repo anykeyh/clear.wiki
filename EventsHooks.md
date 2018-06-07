@@ -58,3 +58,6 @@ The hooks are called in this order:
 | after validate |
 | ... call save method ... |
 | after save |
+
+- For before hooks, they are called in reverse order of definition (newer first).
+- For after hooks, they are called in order of definition.
