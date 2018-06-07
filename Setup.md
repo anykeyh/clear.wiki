@@ -24,6 +24,8 @@ Clear::SQL.init("postgres://[USER]:[PASSWORD]@[HOST]/[DATABASE]")
 
 You can fine tune your connection, accessible by the `Clear::SQL.connection` object. Check the `pg` shards documentations for more informations.
 
+By choice, Clear doesn't offers any configuration file (e.g. `database.yml`), so you need to setup your own architecture to handle different build targets.
+
 # Logging
 
 By default, logging of SQL output is disabled. To enable it, you need to change the logger verbosity level:
