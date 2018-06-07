@@ -1,5 +1,3 @@
-# Setup
-
 # Installation
 
 In `shards.yml`, please add theses lines:
