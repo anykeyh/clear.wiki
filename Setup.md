@@ -22,9 +22,12 @@ Connection can be initialized by `Clear::SQL.init(uri)` method:
 Clear::SQL.init("postgres://[USER]:[PASSWORD]@[HOST]/[DATABASE]")
 ```
 
-You can fine tune your connection, accessible by the `Clear::SQL.connection` object. Check the `pg` shards documentations for more informations.
+You can fine tune your connection, accessible by the `Clear::SQL.connection` object. Check the `will/crystal_pg` shards documentations for more informations.
+
+Additional parameters like `retry_attempts`, `retry_delay` etc... can be passed to the URI. Please check [the official db documentation](https://crystal-lang.org/docs/database/connection_pool.html)
 
 By choice, Clear doesn't offers any configuration file (e.g. `database.yml`), so you need to setup your own architecture to handle different build targets.
+
 
 # Logging
 
