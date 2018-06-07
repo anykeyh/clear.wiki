@@ -126,3 +126,31 @@ m = MyModel
 m.save!
 m.id # Now the id value is setup.
 ```
+
+## Helpers
+
+Clear provides various built-in helpers to facilitate your life:
+
+### Timestamps
+
+```crystal
+class MyModel
+  include Clear::Model
+  timestamps #Will map the two columns 'created_at' and 'updated_at', and map some hooks to update their values.
+end
+```
+
+Theses fields are automatically updated whenever you call `save` methods, and works as Rails ActiveRecord.
+
+### With Serial Pkey
+
+```crystal
+class MyModel
+  include Clear::Model
+  with_serial_pkey "my_primary_key"
+end
+```
+
+Basically rewrite `column id : UInt64, primary: true, presence: false`
+
+Argument is optional (default = id)
