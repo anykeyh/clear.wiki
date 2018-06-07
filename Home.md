@@ -11,6 +11,7 @@ If you're in hurry and already at ease with Active Record pattern, a simple stan
 
 - [Setup of the ORM](Setup)
 - [Model definition](ModelDefinition)
+  - [Handling Model Lifecycle](ModelLifecycle)
 - [Model relation](ModelRelation)
 - [Model validation](ModelValidation)
 - [Event Hooks](EventsHooks)
