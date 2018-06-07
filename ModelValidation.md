@@ -111,3 +111,13 @@ def validate
   on_presence(rating){ ensure_than(age, "must be greater than 18"){ |x| x > 18 && rating == "mature"  } }
 end
 ```
+
+Final tips about `on_presence`: it can be used outside of validation.
+
+```ecr
+<div class="person">
+  <% user.on_presence(first_name, last_name) do %>
+    <%= user.full_name %>
+  <% end %>
+</div>
+```
