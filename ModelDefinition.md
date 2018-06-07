@@ -83,7 +83,7 @@ end
 
 ## Refining your query
 
-A collection query offers a lot of functionalities. You can read the (API)[https://anykeyh.github.io/clear/Clear/Model/CollectionBase.html] for more informations.
+A collection query offers a lot of functionalities. You can read the [API](https://anykeyh.github.io/clear/Clear/Model/CollectionBase.html) for more informations.
 
 ## Column type
 
