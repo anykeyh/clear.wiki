@@ -1,5 +1,3 @@
-# Expression Engine
-
 Clear offers an expression to create complex SQL query without using so much of strings object (and thus avoid SQL injection problems !).
 
 ## Usage
