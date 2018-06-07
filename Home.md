@@ -21,5 +21,4 @@ If you're in hurry and already at ease with Active Record pattern, a simple stan
 ## Advanced functionnalities
 
 - [Polymorphism](Polymorphism)
-- [Transactions & savepoints](Transactions_Savepoints)
-- [Locks](Locks)
+- [Transactions And savepoints](TransactionsAndSavepoints)
