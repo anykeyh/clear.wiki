@@ -62,9 +62,10 @@ By default, Clear map theses columns types:
 
 - `String` => `text`
 - `Numbers` (any from 8 to 64 bits, float, double, big number, big float) => `int, large int etc... (depends of your choice)`
-- Bool => `text or bool`
-- Time => `timestamp without timezone or text`
-- JSON::Any => `json and jsonb`
+- `Bool` => `text or bool`
+- `Time` => `timestamp without timezone or text`
+- `JSON::Any` => `json and jsonb`
+- `Nilable` => `NULL` (treated as special !)
 
 _NOTE_: The `crystal-pg` gems map also some structures like GIS coordinates, but their implementation is not tested in Clear. Use them at your own risk. Tell me if it's working 😉
 
