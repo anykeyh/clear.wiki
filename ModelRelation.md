@@ -58,6 +58,23 @@ end
 
 In this case, we say "a user has many posts, which can be found comparing user.id with posts.author_id".
 
+### Usage
+
+The relation is a collection and can be refined:
+
+```crystal
+  # Fetch posts about technology:
+  user.posts.where{ title.ilike("%technology%") }
+```
+
+You can build objects through the relation:
+
+```crystal
+  new_post = user.posts.build
+  new_post.title = "..."
+  new_post.save! #The foreign key author_id is already setup !
+```
+
 ## Avoiding N+1 queries
 The problem with the calling of a relation is it will trigger a query for each call. For example:
 
