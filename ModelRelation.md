@@ -2,7 +2,7 @@ Clear offers to map `belongs_to`, `has_one`, `has_many`, `has_many through:` rel
 
 ## Belongs to
 
-belongs to relation is setup on the side where the foreign key is. For example, if a post belongs to a user, that's mean the post has a column connecting to the user (ex: `author_id`).
+Belongs to relation is setup on the side where the foreign key is. For example, if a post belongs to a user, that's mean the post has a column connecting to the user (ex: `author_id`).
 
 ### Example
 
@@ -38,6 +38,26 @@ By choice, `belongs_to` relation are always nilable. To use the object not nil, 
 post.user! #< not nil !
 ```
 
+## Has Many
+
+Has Many and Has One are the relations where the model share its primary key into a foreign table. In our example above, we can assume than a User has many Post as author.
+
+Basically, for each `belongs_to` declaration, you must have a `has_many` or `has_one` declaration on the other model.
+
+While `has_many` relation returns a list of models, `has_one` returns only one model when called.
+
+### Example
+
+```crystal
+class User
+  include Clear::Model
+  #...
+  has_many posts : Post, foreign_key: "author_id"
+end
+```
+
+In this case, we say "a user has many posts, which can be found comparing user.id with posts.author_id".
+
 ## Avoiding N+1 queries
 The problem with the calling of a relation is it will trigger a query for each call. For example:
 
@@ -56,4 +76,30 @@ To avoid this, you can encache the relation:
   end
 ```
 
-Here, only two requests will be executed.
+Here, only two requests will be executed:
+
+```sql
+SELECT * FROM posts;
+SELECT * FROM users WHERE id IN ( SELECT id FROM posts );
+```
+
+### Refining the association query
+
+There's case where you want to query the association with some refining. But filter an association will disable the N+1 query caching. To avoid this, Clear offers a way to filter the association into the `with_*` method:
+
+```crystal
+# We want to list all the published posts of the users:
+# We can naively assume this will work:
+User.query.with_posts{ |p| p.where({published: true) }.each do |user|
+  user.posts.where{published == true}.each do |post|
+    puts post.inspect
+  end
+end
+```
+
+Usage of scope makes it even more readable:
+
+```crystal
+User.query.with_posts(&.published).each do |user|
+#...
+```
