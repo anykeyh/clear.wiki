@@ -88,5 +88,7 @@ Clear::SQL.update("table").set({x: 0}).where{ x < 0 }.execute #UPDATE table SET 
 - You can use `Clear::Expression[value]` to sanitize your values
 
 ```crystal
-  INSERT INTO table (a,b) VALUES (#{Clear::Expression[x]), #{Clear::Expression[y]})
+  Clear::SQL.execute <<-SQL
+    INSERT INTO table (a,b) VALUES (#{Clear::Expression[x]), #{Clear::Expression[y]})
+  SQL
 ```
