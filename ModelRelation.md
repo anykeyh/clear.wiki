@@ -43,7 +43,7 @@ The problem with the calling of a relation is it will trigger a query for each c
 
 ```crystal
  Post.query.map do |p|
-    p.user.name
+    p.user!.name
  end
 ```
 
@@ -52,7 +52,7 @@ To avoid this, you can encache the relation:
 
 ```crystal
   Post.query.with_user.map do |p|
-    p.user.name
+    p.user!.name
   end
 ```
 
