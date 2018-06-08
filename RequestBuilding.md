@@ -82,7 +82,7 @@ Clear::SQL.delete("table").where{ id.in?(super_complex_select_query) }.execute
 Clear::SQL.update("table").set({x: 0}).where{ x < 0 }.execute #UPDATE table SET x = 0 WHERE x < 0
 ```
 
-## Execute arbitrary code
+## Executing arbitrary SQL
 
 - You can use `Clear::SQL.execute(string)` to execute arbitrary SQL code.
 - You can use `Clear::Expression[value]` to sanitize your values
