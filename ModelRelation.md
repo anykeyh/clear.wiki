@@ -89,9 +89,8 @@ There's case where you want to query the association with some refining. But fil
 
 ```crystal
 # We want to list all the published posts of the users:
-# We can naively assume this will work:
 User.query.with_posts{ |p| p.where({published: true) }.each do |user|
-  user.posts.where{published == true}.each do |post|
+  user.posts.each do |post|
     puts post.inspect
   end
 end
@@ -101,5 +100,24 @@ Usage of scope makes it even more readable:
 
 ```crystal
 User.query.with_posts(&.published).each do |user|
-#...
+  #...
 ```
+
+### Eager loading chaining 
+
+You can then chain easily multiple associations:
+
+```crystal
+User.query.with_posts(&.published.with_category).each do |post|
+  #...
+```
+
+At call to each, three requests will be called:
+
+```sql
+SELECT * FROM categories WHERE id IN ( SELECT category_id FROM posts WHERE user_id IN ( SELECT id FROM users ) )
+SELECT * FROM posts WHERE user_id IN ( SELECT id FROM users )
+SELECT * FROM users
+```
+
+Another cool thing is instead of Rails, the `IN` is using a subquery instead of an array of id. This avoid the back-and-forth between the app and the database, and the subqueries are repeated later on, Postgres server will then encache them making it fast like you never experienced before 👍.
