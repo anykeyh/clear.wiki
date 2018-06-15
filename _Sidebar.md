@@ -1,14 +1,14 @@
-- [Installation & Setup](Setup)
----
 - [Setup of the ORM](Setup)
+----
 - [Model definition](ModelDefinition)
   - [Handling Model Lifecycle](ModelLifecycle)
 - [Model relation](ModelRelation)
 - [Model validation](ModelValidation)
+- [(TODO) Querying the model](QueryingModel)
+  - [(TODO) Aggregate functions](AggregateFunctions)
+  - [(TODO) Scopes](Scopes)
+  - [Additional columns](AdditionalColumns)
 - [Event Hooks](EventsHooks)
 - [Migrations](Migrations)
 - [Expression engine](ExpressionEngine)
 - [Usage of SQL builder](RequestBuilding)
----
-- [Polymorphism](Polymorphism)
-- [Transactions And savepoints](TransactionsAndSavepoints)
