@@ -17,7 +17,7 @@ If you're in hurry and already at ease with Active Record pattern, a simple stan
 - [(TODO) Querying the model](QueryingModel)
   - [(TODO) Aggregate functions](AggregateFunctions)
   - [(TODO) Scopes](Scopes)
-  - [(TODO) Additional columns](AdditionalColumns)
+  - [Additional columns](AdditionalColumns)
 - [Event Hooks](EventsHooks)
 - [Migrations](Migrations)
 - [Expression engine](ExpressionEngine)
