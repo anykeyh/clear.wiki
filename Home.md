@@ -16,7 +16,7 @@ If you're in hurry and already at ease with Active Record pattern, a simple stan
 - [Model validation](ModelValidation)
 - [(TODO) Querying the model](QueryingModel)
   - [(TODO) Aggregate functions](AggregateFunctions)
-  - [(TODO) Scopes](Scopes)
+  - [Scopes](Scopes)
   - [Additional columns](AdditionalColumns)
 - [Event Hooks](EventsHooks)
 - [Migrations](Migrations)
