@@ -8,4 +8,4 @@ In this case, you must use the `fetch_columns` parameter in your query and acces
   puts full_name
 ```
 
-Note than performance is lower when the model is fetching the extra columns.
+Note than performance is slightly impacted when the model is fetching the extra columns.
