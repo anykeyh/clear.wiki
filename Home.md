@@ -18,10 +18,10 @@ If you're in hurry and already at ease with Active Record pattern, a simple stan
   - [Aggregate functions](AggregateFunctions)
   - [Scopes](Scopes)
   - [Fetching extra columns](AdditionalColumns)
+  - [Expression engine](ExpressionEngine)
+  - [Usage of SQL builder](RequestBuilding)
 - [Event Hooks](EventsHooks)
 - [Migrations](Migrations)
-- [Expression engine](ExpressionEngine)
-- [Usage of SQL builder](RequestBuilding)
 
 ## Advanced functionnalities
 
