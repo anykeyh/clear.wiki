@@ -10,6 +10,9 @@ mdl = MyModel.query.find!({name: "model1"})
 
 # Select model by where expression:
 mdl = MyModel.query.find!{ name == "model1" }
+
+# find is an alias to write first:
+mdl = MyModel.query.where{id: 1}.first
 ```
 
 ## first_or_create, first_or_build
@@ -28,3 +31,5 @@ Note 1: Clear offers the `first_or_build` method which doesn't insert the model 
 
 Note 2: Clear currently support assignment on creation only if you use the named tuple on where clause.
 Usage of where with string or expression engine will not fullfill
+
+## `each` and `each_cursor`
