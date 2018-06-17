@@ -1,4 +1,4 @@
-## `find`, `find!` Select a model by
+## `find` & `first`
 
 ```crystal
 # Select model by primary key:
