@@ -1,1 +1,1 @@
-Please see online documentation [here](https://github.com/anykeyh/clear/tree/master/manual)
+This doc is outdated. Please see online documentation [here](https://github.com/anykeyh/clear/tree/master/manual)
